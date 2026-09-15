@@ -70,17 +70,17 @@ const navLinks = [
 
 // Ticker items and trust signals
 const tickerItems = [
-  '⚡ Generator Repairs — All Brands & Models',
-  '🔧 Full Service & Oil Change — Book Today',
-  '🚨 Emergency Callouts — Same-Day Response Across Gauteng',
+  '⚡ Generator Repairs: All Brands & Models',
+  '🔧 Full Service & Oil Change, Book Today',
+  '🚨 Emergency Callouts: Same-Day Response Across Gauteng',
   '⚙️ AVR & Voltage Regulator Repairs',
   '🛠️ Control Panel & Relay Repairs',
-  '💧 Fuel System Repairs — Injectors & Pumps',
+  '💧 Fuel System Repairs: Injectors & Pumps',
   '📋 Scheduled Maintenance Plans Available',
   '🔌 Load Bank Testing & Capacity Verification',
-  '🏗️ Generator Installation — Free Quote',
-  '🔄 Alternator Rewinding — All Sizes',
-  '✅ Transparent Pricing — No Hidden Costs',
+  '🏗️ Generator Installation, Free Quote',
+  '🔄 Alternator Rewinding: All Sizes',
+  '✅ Transparent Pricing, No Hidden Costs',
   '📞 Call 076 347 3736 for a Free Quote',
 ]
 
@@ -117,6 +117,14 @@ export default function SiteHeader() {
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
   }, [])
+
+  // lock body scroll when mobile drawer is open, matching the AJT header behaviour
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
 
   const isServiceActive = (path: string) =>
     path.includes('repair') || path.includes('service') || path.includes('maintenance') ||
@@ -168,7 +176,7 @@ export default function SiteHeader() {
       <div className="hidden md:block border-b border-white/[0.07]">
         <div className="max-w-6xl mx-auto px-6 h-9 flex justify-between items-center">
           <p className="text-white/40 text-xs tracking-wide">
-            Power. Precision. Professionalism. — Serving all of Gauteng
+            Power. Precision. Professionalism. Serving all of Gauteng.
           </p>
           <a
             href="tel:+27763473736"
@@ -181,27 +189,19 @@ export default function SiteHeader() {
 
       {/* Main nav */}
       <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between h-[92px] md:h-[116px]">
+        <div className="flex items-center justify-between h-[84px] md:h-[104px]">
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="Generator Gents — home">
-            <img
-              src="/generator_gents_logo.svg"
+          {/* Logo, single horizontal lockup image, same pattern as the AJT header */}
+          <Link href="/" className="flex items-center shrink-0 group" aria-label="Generator Gents, home">
+            <Image
+              src="/logo-horizontal.png"
               alt="Generator Gents"
-              width={88}
-              height={88}
-              className="h-16 w-16 md:h-[88px] md:w-[88px] object-contain"
+              width={900}
+              height={210}
+              className="object-contain h-11 md:h-16 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
+              priority
+              fetchPriority="high"
             />
-            <div className="leading-none hidden sm:block">
-              <span className="block text-white font-black text-[12px] tracking-[0.2em] uppercase group-hover:text-[#c8a84b] transition-colors">
-                Generator Gents
-              </span>
-              <span className="flex items-center gap-1 mt-[3px]">
-                <span className="block h-px w-2.5 bg-[#c8a84b]" />
-                <span className="text-[#c8a84b] text-[8px] font-bold tracking-[0.3em] uppercase">Power · Precision · Pro</span>
-                <span className="block h-px w-2.5 bg-[#c8a84b]" />
-              </span>
-            </div>
           </Link>
 
           {/* Desktop nav */}
