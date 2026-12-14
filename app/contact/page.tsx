@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/breadcrumbs'
+import QuoteForm from '@/components/quote-form'
 
 export const metadata: Metadata = {
   title: 'Contact Generator Gents Gauteng | Free Quote & Emergency Callouts',
@@ -296,135 +297,7 @@ export default function ContactPage() {
               </div>
 
               <div className="px-7 py-6">
-                <form
-                  method="POST"
-                  action="/api/contact"
-                  className="space-y-4"
-                  aria-label="Generator repair quote request form"
-                >
-                  {/* Name */}
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Full Name <span className="text-[#b91c1c]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      autoComplete="name"
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                      placeholder="Your full name"
-                    />
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Phone Number <span className="text-[#b91c1c]">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      required
-                      autoComplete="tel"
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                      placeholder="e.g. 082 123 4567"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      autoComplete="email"
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-
-                  {/* Service needed */}
-                  <div>
-                    <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Service Needed <span className="text-[#b91c1c]">*</span>
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      required
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                    >
-                      <option value="">Select a service…</option>
-                      {services.map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Generator type */}
-                  <div>
-                    <label htmlFor="generator-type" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Generator Brand / Type
-                    </label>
-                    <input
-                      type="text"
-                      id="generator-type"
-                      name="generator-type"
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                      placeholder="e.g. Cummins 20kVA diesel"
-                    />
-                  </div>
-
-                  {/* Location */}
-                  <div>
-                    <label htmlFor="location" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Location <span className="text-[#b91c1c]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="location"
-                      name="location"
-                      required
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors"
-                      placeholder="e.g. Sandton, Johannesburg"
-                    />
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[#1a1a1a]/50 mb-1.5">
-                      Describe the Issue <span className="text-[#b91c1c]">*</span>
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      required
-                      className="block w-full border border-[#1a1a1a]/15 bg-[#f5f4f0] px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/35 focus:border-[#c8a84b] focus:outline-none focus:bg-white transition-colors resize-none"
-                      placeholder="Describe your generator fault or the service you require…"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 bg-[#1a1a1a] text-white font-bold text-sm tracking-wide uppercase hover:bg-[#c8a84b] hover:text-[#0a0a0a] transition-colors focus:outline-none focus:ring-2 focus:ring-[#c8a84b] focus:ring-offset-2"
-                  >
-                    Send Enquiry
-                  </button>
-
-                  <p className="text-center text-xs text-[#1a1a1a]/40">
-                    Or call us directly:{' '}
-                    <a href="tel:+27763473736" className="text-[#c8a84b] font-semibold hover:text-[#1a1a1a] transition-colors">
-                      076 347 3736
-                    </a>
-                  </p>
-                </form>
+                <QuoteForm />
               </div>
             </div>
           </div>

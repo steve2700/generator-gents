@@ -2,14 +2,7 @@
 
 import Script from 'next/script'
 import { useEffect } from 'react'
-import { CONVERSION_LABELS, GOOGLE_ADS_ID } from '@/lib/google-tag'
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { GOOGLE_ADS_ID, trackConversion } from '@/lib/google-tag'
 
 export default function GoogleTag() {
   // One listener for the whole site: catches every Call and WhatsApp link
@@ -18,19 +11,11 @@ export default function GoogleTag() {
       const link = (event.target as Element | null)?.closest?.('a[href]')
       const href = link?.getAttribute('href') ?? ''
 
-      const type = href.startsWith('tel:')
-        ? 'call'
-        : href.startsWith('https://wa.me/')
-          ? 'whatsapp'
-          : null
-      if (!type) return
+      // The quote form counts its own send, so it opts out here
+      if (link?.hasAttribute('data-no-track')) return
 
-      window.gtag?.('event', `${type}_click`, { page_path: window.location.pathname })
-
-      const label = CONVERSION_LABELS[type]
-      if (label) {
-        window.gtag?.('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${label}` })
-      }
+      if (href.startsWith('tel:')) trackConversion('call')
+      else if (href.startsWith('https://wa.me/')) trackConversion('whatsapp')
     }
 
     document.addEventListener('click', handleClick, true)
