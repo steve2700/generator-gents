@@ -7,6 +7,7 @@ import SiteHeader from '@/components/site-header'
 import SiteFooter from '@/components/site-footer'
 import WhatsAppButton from '@/components/whatsapp-button'
 import OrganizationSchema from '@/components/organization-schema'
+import GoogleTag from '@/components/google-tag'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   },
 
   // ── Web app manifest ──────────────────────────────────────────────
-  manifest: '/manifest.json',
+  manifest: '/site.webmanifest',
 
   // ── Open Graph ────────────────────────────────────────────────────
   openGraph: {
@@ -145,6 +146,7 @@ export default function RootLayout({
         <WhatsAppButton />
         {process.env.NODE_ENV === 'production' && <Analytics />}
         <SpeedInsights />
+        {process.env.NODE_ENV === 'production' && <GoogleTag />}
       </body>
     </html>
   )
